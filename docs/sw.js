@@ -1,5 +1,4 @@
-const CACHE_NAME = 'support-cheatsheet-v1.2.0';
-const NETWORK_TIMEOUT_MS = 2500;
+const CACHE_NAME = 'support-cheatsheet-v1.1.0';
 const ASSETS = [
   './',
   './index.html',
@@ -27,14 +26,8 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-function fetchWithTimeout(request, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timer));
-}
-
-// Network-first with 2.5s timeout for code/HTML so slow/flaky mobile links fall back fast to cache,
-// while healthy connections pick up v1.2.0 immediately.
+// Network-first for HTML/JS/CSS/JSON so Pixel 6 Pro picks up updates immediately when online,
+// falling back seamlessly to offline cache in Airplane Mode.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const req = event.request;
@@ -50,7 +43,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    fetchWithTimeout(req, NETWORK_TIMEOUT_MS)
+    fetch(req)
       .then((resp) => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const clone = resp.clone();
