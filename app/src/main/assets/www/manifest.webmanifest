@@ -1,0 +1,24 @@
+{
+  "name": "Support Cheatsheet \u2014 Offline Triage",
+  "short_name": "SupportSheet",
+  "description": "1st/2nd Line IT, Linux, Windows, Networking, Cloud & Escalation Offline Triage App",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
