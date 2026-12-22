@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0f172a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
-  <title>Support Cheatsheet v1.1 — Offline Triage App</title>
+  <title>Support Cheatsheet v1.2 — Complete Offline Suite</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
@@ -19,7 +19,7 @@
         <div class="brand-mark" aria-hidden="true">&gt;_</div>
         <div>
           <h1 class="app-title">Support Cheatsheet</h1>
-          <p class="app-subtitle">v1.1.0 &bull; Linux &middot; Win/M365 &middot; Cloud &bull; Offline</p>
+          <p class="app-subtitle">v1.2.0 &bull; Full Suite (01&ndash;09 + A1&ndash;A6) &bull; Offline</p>
         </div>
       </div>
       <div class="header-actions">
@@ -34,7 +34,7 @@
 
     <div class="search-row">
       <label for="search-input" class="sr-only">Search symptoms, error codes, or commands</label>
-      <input id="search-input" type="search" class="search-input" placeholder="Search 502, dsregcmd, GCS, SCP, SNAT, OST, inode, 137..." autocomplete="off" spellcheck="false">
+      <input id="search-input" type="search" class="search-input" placeholder="Search 502, dsregcmd, GCS, SCP, SNAT, MTU, 137, RLS, CRLF..." autocomplete="off" spellcheck="false">
       <button id="btn-clear-search" class="clear-btn hidden" type="button" aria-label="Clear search">&times;</button>
     </div>
 
@@ -49,13 +49,14 @@
 
   <section id="a11y-drawer" class="a11y-drawer hidden" aria-label="Accessibility and Data Settings">
     <div class="drawer-grid">
-      <button id="toggle-contrast" class="ctrl-btn" type="button" aria-pressed="false">High Contrast</button>
+      <button id="toggle-theme" class="ctrl-btn" type="button" aria-label="Cycle theme between Dark, Light, and High Contrast">Theme: Dark</button>
       <button id="toggle-font" class="ctrl-btn" type="button" aria-pressed="false">Readable Font</button>
       <div class="size-group" role="group" aria-label="Text size">
         <button id="font-dec" class="ctrl-btn" type="button" aria-label="Decrease text size">A&minus;</button>
         <button id="font-reset" class="ctrl-btn" type="button" aria-label="Reset text size">100%</button>
         <button id="font-inc" class="ctrl-btn" type="button" aria-label="Increase text size">A+</button>
       </div>
+      <button id="btn-reset-checks" class="ctrl-btn" type="button">Reset Triage Checks</button>
       <button id="btn-export" class="ctrl-btn ctrl-accent" type="button">Export Backup (JSON)</button>
       <label class="ctrl-btn file-label">
         Import Backup
@@ -80,7 +81,7 @@
     </button>
     <button class="nav-btn" type="button" data-tab="workpacks">
       <span class="nav-icon" aria-hidden="true">&#9729;</span>
-      <span class="nav-label">Cloud/Win</span>
+      <span class="nav-label">Packs</span>
     </button>
     <button class="nav-btn" type="button" data-tab="playbooks">
       <span class="nav-icon" aria-hidden="true">&#128295;</span>

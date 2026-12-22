@@ -1,4 +1,4 @@
-/* Support Cheatsheet v1.1.0 — Offline-First Accessible UI Logic (DOM-only, Strict CSP) */
+/* Support Cheatsheet v1.2.0 — Offline-First Accessible UI Logic (DOM-only, Strict CSP) */
 (function () {
   'use strict';
 
@@ -12,7 +12,8 @@
     query: '',
     bookmarksOnly: false,
     bookmarks: [],
-    highContrast: false,
+    theme: 'dark',
+    triageChecks: {},
     readableFont: false,
     fontScale: 1,
     escalateTemplate: 'l1_to_l2',
@@ -70,7 +71,14 @@
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed.bookmarks)) state.bookmarks = parsed.bookmarks;
-      if (typeof parsed.highContrast === 'boolean') state.highContrast = parsed.highContrast;
+      if (parsed.theme === 'dark' || parsed.theme === 'light' || parsed.theme === 'contrast') {
+        state.theme = parsed.theme;
+      } else if (parsed.highContrast === true) {
+        state.theme = 'contrast';
+      }
+      if (parsed.triageChecks && typeof parsed.triageChecks === 'object') {
+        state.triageChecks = parsed.triageChecks;
+      }
       if (typeof parsed.readableFont === 'boolean') state.readableFont = parsed.readableFont;
       if (typeof parsed.fontScale === 'number' && parsed.fontScale >= 0.85 && parsed.fontScale <= 1.45) {
         state.fontScale = parsed.fontScale;
@@ -91,7 +99,8 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         bookmarks: state.bookmarks,
-        highContrast: state.highContrast,
+        theme: state.theme,
+        triageChecks: state.triageChecks,
         readableFont: state.readableFont,
         fontScale: state.fontScale,
         escalateDraft: state.escalateDraft
@@ -345,9 +354,9 @@
 
     let snapMatches = 0;
     DATA.readOnlySnapshot.forEach(function (s) {
-      if (!matchesQuery(s.objective + ' ' + s.command)) return;
+      if (!matchesQuery(s.objective + ' ' + s.command + ' ' + (s.proves || ''))) return;
       snapMatches++;
-      rulesCard.appendChild(makeCommandBlock(s.objective, s.command));
+      rulesCard.appendChild(makeCommandBlock(s.objective, s.command, s.proves));
     });
     if ((ruleMatches > 0 || snapMatches > 0) && !state.bookmarksOnly) {
       stack.appendChild(rulesCard);
@@ -373,6 +382,61 @@
       slaCard.appendChild(slaGrid);
       stack.appendChild(slaCard);
       shown += slaMatches;
+    }
+
+    // 5. A1 Persistent Interactive Triage Checklists
+    const checklists = Array.isArray(DATA.triageChecklists) ? DATA.triageChecklists : [];
+    if (checklists.length > 0 && !state.bookmarksOnly) {
+      const chkCard = el('article', 'card');
+      const chHead = el('div', 'card-head');
+      const chLeft = el('div');
+      chLeft.appendChild(el('h2', 'card-title', 'A1 Escalation & Gate Checklists (Auto-Saved)'));
+      chLeft.appendChild(el('span', 'pill pill-purple', 'Tap to Tick Off'));
+      chHead.appendChild(chLeft);
+      const resetInline = el('button', 'mini-btn', 'Reset');
+      resetInline.type = 'button';
+      resetInline.setAttribute('aria-label', 'Reset triage checklists');
+      resetInline.addEventListener('click', function () {
+        state.triageChecks = {};
+        saveState();
+        showToast('Triage checklists cleared');
+        render();
+      });
+      chHead.appendChild(resetInline);
+      chkCard.appendChild(chHead);
+
+      let chkMatches = 0;
+      checklists.forEach(function (grp) {
+        const matchingItems = grp.items.filter(function (it) {
+          return matchesQuery(grp.title + ' ' + it.lead + ' ' + it.text);
+        });
+        if (!matchingItems.length) return;
+        chkCard.appendChild(el('h3', 'checklist-group-title ' + (grp.accent || ''), grp.title));
+        matchingItems.forEach(function (it) {
+          chkMatches++;
+          const isChecked = Boolean(state.triageChecks[it.id]);
+          const row = el('label', 'audit-item' + (isChecked ? ' checked' : ''));
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = isChecked;
+          cb.addEventListener('change', function () {
+            state.triageChecks[it.id] = cb.checked;
+            row.classList.toggle('checked', cb.checked);
+            saveState();
+          });
+          const txtWrap = el('span');
+          txtWrap.appendChild(el('strong', '', it.lead + ' '));
+          txtWrap.appendChild(document.createTextNode(it.text));
+          row.appendChild(cb);
+          row.appendChild(txtWrap);
+          chkCard.appendChild(row);
+        });
+      });
+
+      if (chkMatches > 0) {
+        stack.appendChild(chkCard);
+        shown += chkMatches;
+      }
     }
 
     container.appendChild(stack);
@@ -802,9 +866,9 @@
     if (!matchesOS(item.os)) return false;
     if (state.bookmarksOnly && state.bookmarks.indexOf(item.id) < 0) return false;
     const hay = [
-      item.pack, item.category, item.title, item.symptom,
+      item.pack, item.category, item.title, item.symptom, item.masquerade || '',
       item.diagCmd, item.diagNote, item.blast, item.fixCmd,
-      item.verify, item.escalate, item.keywords || ''
+      item.verifyCmd || '', item.rollbackCmd || '', item.verify, item.escalate, item.keywords || ''
     ].join(' ');
     return matchesQuery(hay);
   }
@@ -829,9 +893,9 @@
       const tags = el('div', 'tag-row');
 
       const packClass = wp.pack === 'Windows & M365' ? 'pill-sky'
-        : (wp.pack === 'GCP & GCS' ? 'pill-green'
-        : (wp.pack === 'AWS' ? 'pill-amber'
-        : (wp.pack === 'Azure' ? 'pill-purple' : 'pill-pink')));
+        : (wp.pack === 'GCP & GCS' || wp.pack === 'A4: Linux & Bash' ? 'pill-green'
+        : (wp.pack === 'AWS' || wp.pack === 'A3: Net & TLS' ? 'pill-amber'
+        : (wp.pack === 'Azure' || wp.pack === 'A2: Auth & Sec' ? 'pill-purple' : 'pill-pink')));
       tags.appendChild(el('span', 'pill ' + packClass, wp.pack));
       tags.appendChild(el('span', 'pill pill-purple', wp.category));
       left.appendChild(tags);
@@ -840,6 +904,9 @@
       card.appendChild(head);
 
       card.appendChild(el('p', 'symptom-text', 'Symptom: ' + wp.symptom));
+      if (wp.masquerade) {
+        card.appendChild(el('div', 'masquerade-banner', 'Masquerade Tell: ' + wp.masquerade));
+      }
 
       card.appendChild(el('h3', 'step-heading', '1. Read-Only Diagnostics'));
       card.appendChild(makeCommandBlock('Diagnostics (' + wp.pack + ')', wp.diagCmd, wp.diagNote));
@@ -850,6 +917,12 @@
       card.appendChild(makeCommandBlock('Resolution', wp.fixCmd));
 
       card.appendChild(el('h3', 'step-heading verify', '3. Verify & Rollback'));
+      if (wp.verifyCmd) {
+        card.appendChild(makeCommandBlock('Verify', wp.verifyCmd));
+      }
+      if (wp.rollbackCmd) {
+        card.appendChild(makeCommandBlock('Rollback', wp.rollbackCmd));
+      }
       card.appendChild(el('div', 'verify-box', wp.verify));
 
       card.appendChild(el('div', 'escalate-box', 'Escalate When: ' + wp.escalate));
@@ -864,7 +937,7 @@
   function computeCrossTabCounts() {
     if (!state.query) return [];
     const tabs = [
-      { id: 'workpacks', label: 'Cloud/Win', count: 0 },
+      { id: 'workpacks', label: 'Packs', count: 0 },
       { id: 'playbooks', label: 'Core', count: 0 },
       { id: 'decisions', label: 'IF-Trees', count: 0 },
       { id: 'decoder', label: 'Decoder', count: 0 }
@@ -965,10 +1038,12 @@
   }
 
   function applyAccessibility() {
-    document.body.classList.toggle('high-contrast', state.highContrast);
+    document.body.classList.toggle('theme-light', state.theme === 'light');
+    document.body.classList.toggle('high-contrast', state.theme === 'contrast');
     document.body.classList.toggle('readable-font', state.readableFont);
     document.documentElement.style.setProperty('--font-scale', String(state.fontScale));
-    document.getElementById('toggle-contrast').setAttribute('aria-pressed', String(state.highContrast));
+    const themeLabel = state.theme === 'light' ? 'Light' : (state.theme === 'contrast' ? 'High Contrast' : 'Dark');
+    document.getElementById('toggle-theme').textContent = 'Theme: ' + themeLabel;
     document.getElementById('toggle-font').setAttribute('aria-pressed', String(state.readableFont));
     document.getElementById('font-reset').textContent = Math.round(state.fontScale * 100) + '%';
   }
@@ -979,9 +1054,10 @@
       exportedAt: new Date().toISOString(),
       version: DATA.meta.version,
       bookmarks: state.bookmarks,
+      triageChecks: state.triageChecks,
       escalateDraft: state.escalateDraft,
       preferences: {
-        highContrast: state.highContrast,
+        theme: state.theme,
         readableFont: state.readableFont,
         fontScale: state.fontScale
       }
@@ -1012,8 +1088,15 @@
             }
           });
         }
+        if (parsed.triageChecks && typeof parsed.triageChecks === 'object') {
+          state.triageChecks = parsed.triageChecks;
+        }
         if (parsed.preferences) {
-          if (typeof parsed.preferences.highContrast === 'boolean') state.highContrast = parsed.preferences.highContrast;
+          if (parsed.preferences.theme === 'dark' || parsed.preferences.theme === 'light' || parsed.preferences.theme === 'contrast') {
+            state.theme = parsed.preferences.theme;
+          } else if (parsed.preferences.highContrast === true) {
+            state.theme = 'contrast';
+          }
           if (typeof parsed.preferences.readableFont === 'boolean') state.readableFont = parsed.preferences.readableFont;
           if (typeof parsed.preferences.fontScale === 'number') state.fontScale = parsed.preferences.fontScale;
         }
@@ -1105,10 +1188,20 @@
       btnA11y.setAttribute('aria-expanded', String(!open));
     });
 
-    document.getElementById('toggle-contrast').addEventListener('click', function () {
-      state.highContrast = !state.highContrast;
+    document.getElementById('toggle-theme').addEventListener('click', function () {
+      const order = ['dark', 'light', 'contrast'];
+      const nextIdx = (order.indexOf(state.theme) + 1) % order.length;
+      state.theme = order[nextIdx];
       applyAccessibility();
       saveState();
+      showToast('Theme: ' + state.theme.toUpperCase());
+    });
+
+    document.getElementById('btn-reset-checks').addEventListener('click', function () {
+      state.triageChecks = {};
+      saveState();
+      showToast('Triage checklists cleared');
+      render();
     });
 
     document.getElementById('toggle-font').addEventListener('click', function () {
