@@ -1,15 +1,20 @@
-/* Auto-generated offline dataset from Google Drive: Support cheatsheet */
+/* Auto-generated offline dataset v1.1.0 from Google Drive: Support cheatsheet + work_support (01-09) */
 window.CHEATSHEET_DATA = {
   "meta": {
     "appTitle": "Support Cheatsheet",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "sourceFolder": "Support cheatsheet (Google Drive)",
     "docsIncluded": [
       "Software & Systems Support Troubleshooting Cheat Sheet",
       "Software Support & Incident Triage Cheat Sheet (+ Appendix A Stack Runbooks)",
       "2nd-Line Linux, Bash, Networking & Cloud Troubleshooting",
       "1st-to-2nd Line Troubleshooting Checklist",
-      "1st-to-2nd Line Ticket Escalation Template & Anti-Ping-Pong Rulebook"
+      "1st-to-2nd Line Ticket Escalation Template & Anti-Ping-Pong Rulebook",
+      "01–05 Core Work Support Triage & SOC Runbooks (Blue-Team Persistence & AI/GDPR Guardrails)",
+      "06 Windows, Endpoint, M365 & Entra ID Triage (12 Runbooks)",
+      "07 Google Cloud (GCP & GCS) Triage (8 Runbooks)",
+      "08 AWS (IAM, VPC, S3, EBS/EFS, EC2/ECS/Lambda) Triage (8 Runbooks)",
+      "09 Microsoft Azure (RBAC, VNet, AppGW, Storage/Private Link, VM/AppService/AKS) Triage (7 Runbooks)"
     ]
   },
   "goldenLoop": [
@@ -1048,7 +1053,8 @@ window.CHEATSHEET_DATA = {
       "code": "6.1",
       "category": "Databases & Web",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "title": "HTTP 502 Bad Gateway or 504 Gateway Timeout (Nginx / Reverse Proxy)",
       "symptom": "Nginx cannot reach backend (502: 111 Connection refused) or backend hangs too long (504: 110 Timed out).",
@@ -1085,7 +1091,8 @@ window.CHEATSHEET_DATA = {
       "code": "6.2",
       "category": "Databases & Web",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "title": "SQLite database is locked or WAL Bloat",
       "symptom": "sqlite3.OperationalError: database is locked or .db-wal grows to gigabytes.",
@@ -1116,7 +1123,8 @@ window.CHEATSHEET_DATA = {
       "code": "6.3",
       "category": "Databases & Web",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "title": "PostgreSQL Connection Pool Exhausted (too many clients) or Slow Queries",
       "symptom": "FATAL: remaining connection slots are reserved or FATAL: sorry, too many clients already.",
@@ -1158,7 +1166,8 @@ window.CHEATSHEET_DATA = {
       "code": "7.1",
       "category": "Containers",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "title": "Container Exits Immediately (Exited 1 / 137 / 127)",
       "symptom": "127 = entrypoint not found / CRLF endings; 137 = SIGKILL / OOMKilled; 1 = app crash / bad config.",
@@ -1200,7 +1209,8 @@ window.CHEATSHEET_DATA = {
       "code": "7.2",
       "category": "Containers",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "title": "Container Cannot Reach Host Service or External Network",
       "symptom": "Container fails DNS resolution or gets Connection refused trying to reach a host DB.",
@@ -1684,7 +1694,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-27",
       "section": "Containers & K8s",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "IF: CrashLoopBackOff / Exit 137 (OOM) / Exit 1",
       "triage": "kubectl get pods -l app=<app_name> -o wide\nkubectl describe pod <pod_name> | grep -E \"Exit Code|OOMKilled|Reason\"\nkubectl logs <pod_name> --previous --tail=50",
@@ -1697,7 +1708,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-28",
       "section": "Containers & K8s",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "IF: ImagePullBackOff / Registry Auth Failure",
       "triage": "kubectl get events --field-selector involvedObject.name=<pod_name>",
@@ -1710,7 +1722,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-29",
       "section": "Containers & K8s",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "IF: Container DNS / Bridge Network Isolation",
       "triage": "kubectl exec -it <pod_name> -- nslookup kubernetes.default.svc.cluster.local\ndocker exec -it <container_id> ping -c 2 127.0.0.1",
@@ -1723,7 +1736,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-30",
       "section": "Containers & K8s",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "IF: Volume Permission Mismatch / Read-Only Mount",
       "triage": "kubectl get pod <pod_name> -o jsonpath='{.spec.securityContext}'\nkubectl exec -it <pod_name> -- mount | grep -i \" /\"",
@@ -1843,7 +1857,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a1",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "FastAPI/Uvicorn — IF: Event-Loop Blocking / Sync I/O Starvation",
       "triage": "py-spy dump --pid $(pgrep -f \"uvicorn\" | head -n 1)\ncurl -w \"Connect: %{time_connect} | TTFB: %{time_starttransfer} | Total: %{time_total}\\n\" -so /dev/null http://127.0.0.1:8000/health",
@@ -1856,7 +1871,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a2",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "FastAPI/Uvicorn — IF: Errno 98 Address In Use / Stale Child Workers",
       "triage": "ss -lptn 'sport = :8000'\nps -ef | grep -E \"uvicorn|gunicorn\"",
@@ -1869,7 +1885,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a3",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "FastAPI — IF: HTTP 422 Pydantic v2 Mismatch / Missing .env",
       "triage": "journalctl -u fastapi-app -n 50 --no-pager | grep -i -E \"ValidationError|KeyError\"\ncurl -X POST http://127.0.0.1:8000/api/v1/endpoint -H \"Content-Type: application/json\" -d \"{}\" -s | jq .",
@@ -1882,7 +1899,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a4",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "SQLite WAL — IF: database is locked or Runaway -wal/-shm Growth",
       "triage": "ls -lh /var/lib/app/*.db*\nfuser /var/lib/app/production.db",
@@ -1895,7 +1913,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a5",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "PostgreSQL RLS — IF: Silent 0 Rows Returned or Cross-Tenant Violation",
       "triage": "psql -c \"SHOW app.current_tenant_id;\"\npsql -c \"SELECT polname, polcmd, polroles, polqual, polwithcheck FROM pg_policy WHERE polrelid = 'target_table'::regclass;\"",
@@ -1908,7 +1927,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a6",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "PostgreSQL Async — IF: asyncpg PoolTimeout / Pool Exhaustion",
       "triage": "psql -c \"SELECT application_name, state, count(*) FROM pg_stat_activity GROUP BY application_name, state;\"\npsql -c \"SELECT count(*) FROM pg_stat_activity WHERE wait_event_type = 'Client';\"",
@@ -1921,7 +1941,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a7",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "Cloudflare — IF: Error 521 (Down) / 522 (Timeout) / 524 (Read Timeout)",
       "triage": "curl -Iv --resolve example.com:443:<ORIGIN_IP> https://example.com/health\nss -tulpn | grep -E \":80|:443\"",
@@ -1934,7 +1955,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a8",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "Cloudflare — IF: 525/526 SSL Handshake Failed or Redirect Loop",
       "triage": "openssl s_client -connect <ORIGIN_IP>:443 -servername example.com -showcerts < /dev/null | openssl x509 -noout -dates -issuer\ncurl -I http://<ORIGIN_IP> -H \"Host: example.com\"",
@@ -1947,7 +1969,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a9",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "Nginx — IF: 111 Refused / 413 Too Large / SSE & WebSocket Buffering",
       "triage": "grep -E \"111: Connection refused|client intended to send too large body\" /var/log/nginx/error.log | tail -n 20",
@@ -1960,7 +1983,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a10",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "systemd — IF: 203/EXEC, 217/USER, or ProtectSystem=strict Read-Only Block",
       "triage": "systemctl status <service_name> --no-pager -l\nsystemctl show <service_name> -p ProtectSystem -p ReadWritePaths -p ExecStart -p User",
@@ -1973,7 +1997,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a11",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "Ollama — IF: Unreachable on LAN (Bound Only to 127.0.0.1:11434)",
       "triage": "ss -tulpn | grep 11434\nsystemctl show ollama.service -p Environment",
@@ -1986,7 +2011,8 @@ window.CHEATSHEET_DATA = {
       "id": "dt-a12",
       "section": "Stack Runbooks",
       "os": [
-        "linux"
+        "linux",
+        "cloud"
       ],
       "ifTitle": "Ollama — IF: Model Load OOM / CPU Thrashing on 8 GiB RAM Hardware",
       "triage": "free -h && vmstat 1 3\nollama ps\ndmesg -T | grep -i -E \"ollama|oom-killer\" | tail -n 10",
@@ -2678,5 +2704,662 @@ window.CHEATSHEET_DATA = {
       "Do I have 3 concrete pieces of evidence (reproduction/state + 2 isolated checks with real output)?",
       "If a 2nd-line engineer reads this cold, can they see what was ruled out in 15 seconds?"
     ]
-  }
+  },
+  "workPacks": [
+    {
+      "id": "wp-win-01",
+      "pack": "Windows & M365",
+      "category": "Entra & Identity",
+      "os": [
+        "windows",
+        "cloud"
+      ],
+      "title": "Entra ID / Hybrid Join & Missing Primary Refresh Token (PRT)",
+      "symptom": "Repeated M365 sign-in prompts, Conditional Access 'device not compliant/registered' blocks, or broken SSO.",
+      "diagCmd": "dsregcmd /status | findstr /I \"AzureAdJoined DomainJoined AzureAdPrt WorkplaceJoined NgcSet\"",
+      "diagNote": "Verify AzureAdJoined : YES and AzureAdPrt : YES under SSO State. Check eventvwr.msc -> Microsoft -> Windows -> User Device Registration -> Admin.",
+      "blast": "/leave unjoins the device from Entra ID and breaks Intune/Conditional Access until re-joined; avoid unless stale object is confirmed. Try scheduled task refresh first (user context, no admin needed).",
+      "fixCmd": "dsregcmd /refreshprt\nschtasks /run /tn \"\\Microsoft\\Windows\\Workplace Join\\Automatic-Device-Join\"",
+      "verify": "Lock and unlock Windows (Win+L), then re-run dsregcmd /status to confirm AzureAdPrt : YES. If /leave was ever run, rejoin via Settings -> Accounts -> Access work or school.",
+      "escalate": "Escalate to Identity/Intune (L3) if AzureAdPrt remains NO after lock/unlock or Entra Connect sync shows duplicate/pending device objects.",
+      "keywords": "dsregcmd entra hybrid join prt primary refresh token sso workplacejoin 0xcaa2000c"
+    },
+    {
+      "id": "wp-win-02",
+      "pack": "Windows & M365",
+      "category": "Entra & Identity",
+      "os": [
+        "windows"
+      ],
+      "title": "Stale Kerberos Tickets, New Security Groups & GPO Sync",
+      "symptom": "User added to an AD security group still gets Access Denied on SMB shares/apps, or new GPOs fail to apply.",
+      "diagCmd": "whoami /groups\nklist\ngpresult /r",
+      "diagNote": "Confirm whether the new group SID appears in whoami /groups and verify a valid krbtgt ticket + reachable Domain Controller.",
+      "blast": "klist purge drops cached Kerberos tickets (active SMB transfers may briefly re-authenticate). Avoid /force unless necessary.",
+      "fixCmd": "klist purge\ngpupdate /target:user",
+      "verify": "Access the UNC path (\\\\server\\share), then re-run klist and whoami /groups. For SYSTEM services, purge machine tickets via klist -li 0x3e7 purge.",
+      "escalate": "Escalate to Infrastructure/AD if gpresult /r reports 'The processing of Group Policy failed' (Event ID 1058/1030) or DC replication lag exceeds 30 minutes.",
+      "keywords": "klist gpupdate gpresult kerberos tgt ticket group policy gpo drive mapping access denied 1058 1030"
+    },
+    {
+      "id": "wp-win-03",
+      "pack": "Windows & M365",
+      "category": "Entra & Identity",
+      "os": [
+        "windows"
+      ],
+      "title": "Stale Credential Manager Cache Causing AD/Entra Lockouts",
+      "symptom": "Account repeatedly locks out minutes after unlocking, or Outlook/OneDrive/mapped drives prompt endlessly after a password reset.",
+      "diagCmd": "cmdkey /list\nwevtutil qe Security /q:\"*[System[(EventID=4625 or EventID=4740)]]\" /c:5 /f:text",
+      "diagNote": "Inspect stored generic/domain targets (MicrosoftOffice16_Data, LegacyGeneric, TERMSRV) and check Security log for calling workstation/process.",
+      "blast": "Deleting a Credential Manager entry forces a single interactive re-login for that app; never wipe Wi-Fi or VPN certs blindly.",
+      "fixCmd": "cmdkey /delete:TargetNameHere",
+      "verify": "Sign in once with the current password, confirm no Event ID 4625 (failed logon) recurs over 15 minutes, and check cmdkey /list shows the refreshed timestamp.",
+      "escalate": "Escalate to SOC / Identity Ops immediately if Event ID 4740 originates from an unknown external IP, unrecognized host, or active brute-force spray.",
+      "keywords": "cmdkey credential manager password prompt loop locked out ad entra 0x80090345 4625 4740"
+    },
+    {
+      "id": "wp-win-04",
+      "pack": "Windows & M365",
+      "category": "M365 & Outlook",
+      "os": [
+        "windows"
+      ],
+      "title": "Outlook Classic OST Corruption, 50 GB Limit & Sync Freeze",
+      "symptom": "Outlook stuck on 'Updating folder', 'Cannot open the Outlook window', search returning no results, or OST approaching 50 GB.",
+      "diagCmd": "Get-ChildItem \"$env:LOCALAPPDATA\\Microsoft\\Outlook\\*.ost\" | Select-Object Name, @{N='SizeGB';E={[math]::Round($_.Length/1GB,2)}}, LastWriteTime",
+      "diagNote": "Check if OST is near 48-50 GB (default MaxLargeFileSize) and test Safe Mode (outlook.exe /safe) to rule out third-party COM add-ins.",
+      "blast": "Never delete a .pst file (local-only mail). An .ost is an Exchange cache — rename it (do not permanently delete) only after confirming all items exist in Outlook on the Web (OWA).",
+      "fixCmd": "Stop-Process -Name OUTLOOK -Force -ErrorAction SilentlyContinue\nGet-ChildItem \"$env:LOCALAPPDATA\\Microsoft\\Outlook\\*.ost\" | Rename-Item -NewName { $_.Name + \".bak\" }",
+      "verify": "Launch Outlook, verify fresh .ost rebuilds and folder counts match OWA, then delete .ost.bak after 24h. Rollback: close Outlook and rename .ost.bak back to .ost.",
+      "escalate": "Escalate to Messaging/Exchange Admin if mailbox quota is full on the server (Get-MailboxStatistics) or Autodiscover DNS/SCP fails across multiple users.",
+      "keywords": "outlook ost pst scanpst cache quota search indexing 0x8004010f profile owa"
+    },
+    {
+      "id": "wp-win-05",
+      "pack": "Windows & M365",
+      "category": "M365 & Outlook",
+      "os": [
+        "windows"
+      ],
+      "title": "OneDrive Stuck on 'Processing Changes' or Sync Deadlock",
+      "symptom": "Blue cloud icon spins indefinitely, files show red X, or SharePoint library shortcut refuses to sync.",
+      "diagCmd": "Get-Process OneDrive -ErrorAction SilentlyContinue | Select-Object Id, CPU, WorkingSet64\nGet-ChildItem \"$env:USERPROFILE\\OneDrive*\" -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName.Length -gt 250 } | Select-Object -First 10 FullName",
+      "diagNote": "Check for >250-char file paths, invalid characters (# % * : < > ? / \\ |), or open Office file locks.",
+      "blast": "/reset does NOT delete local or cloud files, but triggers a full metadata re-index (15-45 mins on large SharePoint libraries).",
+      "fixCmd": "& \"$env:LOCALAPPDATA\\Microsoft\\OneDrive\\OneDrive.exe\" /reset\nStart-Sleep -Seconds 10\nStart-Process \"$env:LOCALAPPDATA\\Microsoft\\OneDrive\\OneDrive.exe\"",
+      "verify": "Confirm OneDrive icon returns to taskbar and transitions from Looking for changes to Up to date. For per-machine installs, launch from $env:ProgramFiles\\Microsoft OneDrive\\OneDrive.exe.",
+      "escalate": "Escalate to M365/SharePoint Admin if tenant sync restrictions block file types or SharePoint library exceeds 300,000 synced items.",
+      "keywords": "onedrive reset sync stuck processing changes sharepoint kfm known folder move"
+    },
+    {
+      "id": "wp-win-06",
+      "pack": "Windows & M365",
+      "category": "M365 & Outlook",
+      "os": [
+        "windows"
+      ],
+      "title": "New Microsoft Teams Blank Screen, Calendar Missing or Auth Loop",
+      "symptom": "New Teams (ms-teams.exe) loads a blank/white window, fails to join meetings, or displays outdated presence/calendar.",
+      "diagCmd": "Get-AppxPackage MSTeams | Select-Object Name, Version, Status\nGet-Process ms-teams -ErrorAction SilentlyContinue",
+      "diagNote": "Verify New Teams MSIX package status is Ok and test teams.microsoft.com in Edge/Chrome to isolate client cache vs. service/license issue.",
+      "blast": "Clearing New Teams local cache drops active calls and resets custom background images, but preserves all chats/files in M365.",
+      "fixCmd": "Stop-Process -Name ms-teams -Force -ErrorAction SilentlyContinue\nRemove-Item \"$env:LOCALAPPDATA\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache\\Microsoft\\MSTeams\\*\" -Recurse -Force -ErrorAction SilentlyContinue\nStart-Process \"ms-teams:\"",
+      "verify": "Confirm Teams signs in via WAM/PRT, Calendar tab renders, and test call audio/mic works in Settings -> Devices.",
+      "escalate": "Escalate to M365 Admin if Get-AppxPackage MSTeams is missing/corrupt under AppLocker/WDAC policy or Teams license is unassigned.",
+      "keywords": "teams new teams ms-teams cache white screen meeting audio mic camera msix"
+    },
+    {
+      "id": "wp-win-07",
+      "pack": "Windows & M365",
+      "category": "Windows OS & Boot",
+      "os": [
+        "windows"
+      ],
+      "title": "Windows Fast Startup (Hiberboot) Ghost Uptime & Driver Hangs",
+      "symptom": "User says 'I shut it down every night,' yet Task Manager shows 24+ days uptime, pending updates stall, or USB/dock hardware glitches.",
+      "diagCmd": "systeminfo | findstr /C:\"System Boot Time\"\nreg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" /v HiberbootEnabled",
+      "diagNote": "HiberbootEnabled = 0x1 means 'Shut down' hibernates the kernel session instead of performing a cold kernel boot.",
+      "blast": "shutdown /r /f /t 0 immediately closes unsaved applications — warn the user to save work first. A true Restart bypasses Fast Startup.",
+      "fixCmd": "shutdown /r /t 60 /c \"IT Support: Full kernel restart in 60s to clear Fast Startup session. Please save open work.\"",
+      "verify": "After reboot, run systeminfo | findstr /C:\"System Boot Time\" to verify current timestamp. Cancel pending countdown via shutdown /a.",
+      "escalate": "Escalate to Endpoint Engineering (Intune/GPO) to disable HiberbootEnabled enterprise-wide if fleet patch compliance is stalling.",
+      "keywords": "fast startup hiberboot uptime shutdown restart systeminfo kernel"
+    },
+    {
+      "id": "wp-win-08",
+      "pack": "Windows & M365",
+      "category": "Windows OS & Boot",
+      "os": [
+        "windows"
+      ],
+      "title": "Broken Drivers, USB-C Docks & PnPUtil Driver Store Audit",
+      "symptom": "External monitors, docking station Ethernet, webcam, or Bluetooth fail after Windows Update (Device Manager Code 10 / 43).",
+      "diagCmd": "pnputil /enum-devices /problem\npnputil /enum-drivers | findstr /I \"Published Original Provider Class\"",
+      "diagNote": "Lists only devices reporting a PnP problem code and enumerates OEM oem*.inf driver packages in the driver store.",
+      "blast": "Never delete active storage, network, or chipset drivers (/delete-driver) without a fallback NIC/Wi-Fi path. First trigger safe device rescan or cycle the failing Instance ID.",
+      "fixCmd": "pnputil /scan-devices\npnputil /restart-device \"INSTANCE_ID_FROM_ENUM\"",
+      "verify": "Re-run pnputil /enum-devices /problem to verify 0 problem devices remain. If a recent OEM driver broke hardware, roll back via Device Manager -> Driver -> Roll Back Driver.",
+      "escalate": "Escalate to Desktop Engineering / Hardware Warranty if Thunderbolt/USB-C controller fails after 30s power drain or requires signed OEM BIOS/firmware update.",
+      "keywords": "pnputil driver device manager error code 43 10 bluetooth dock usb"
+    },
+    {
+      "id": "wp-win-09",
+      "pack": "Windows & M365",
+      "category": "Windows OS & Boot",
+      "os": [
+        "windows"
+      ],
+      "title": "Corrupt OS Component Store & Stuck Windows Update (DISM / SFC)",
+      "symptom": "Monthly cumulative updates fail repeatedly (0x800f081f, 0x80070002), Start Menu crashes, or system DLLs report corruption.",
+      "diagCmd": "dism /online /cleanup-image /checkhealth\ndism /online /cleanup-image /scanhealth\nGet-WindowsUpdateLog -LogPath \"$env:TEMP\\WindowsUpdate.log\"",
+      "diagNote": "/checkhealth and /scanhealth are non-destructive read checks against the Component-Based Servicing (CBS) store.",
+      "blast": "/restorehealth downloads repair payloads from Windows Update (requires internet/WSUS access and 10-20 mins). Always run DISM before SFC.",
+      "fixCmd": "dism /online /cleanup-image /restorehealth\nsfc /scannow",
+      "verify": "Confirm SFC reports corrupt files repaired (or no integrity violations), then reboot and retry Windows Update.",
+      "escalate": "Escalate to Endpoint Engineering if DISM fails with 0x800f081f (source files not found — needs matching ISO WIM source or in-place feature repair).",
+      "keywords": "dism sfc scannow windows update wuauserv bits 0x800f081f 0x80070002 cbs"
+    },
+    {
+      "id": "wp-win-10",
+      "pack": "Windows & M365",
+      "category": "Windows OS & Boot",
+      "os": [
+        "windows"
+      ],
+      "title": "C: Drive Full — Safe Disk Space Triage (Temp, Delivery Opt, WinSxS)",
+      "symptom": "<5 GB free on C: blocking Windows Updates, Outlook OST growth, or user logins.",
+      "diagCmd": "Get-PSDrive C | Select-Object @{N='UsedGB';E={[math]::Round($_.Used/1GB,2)}}, @{N='FreeGB';E={[math]::Round($_.Free/1GB,2)}}\nGet-ChildItem C:\\Users -Directory | ForEach-Object { [PSCustomObject]@{ Profile=$_.Name; SizeGB=[math]::Round((Get-ChildItem $_.FullName -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1GB,2) } } | Sort-Object SizeGB -Descending",
+      "diagNote": "Identify whether bloat sits in a stale user profile, C:\\Windows\\Temp, Delivery Optimization cache, or Windows.old.",
+      "blast": "Never delete active user Downloads/Desktop or raw files inside C:\\Windows\\WinSxS directly. Use built-in Delivery Optimization & DISM cleanup.",
+      "fixCmd": "Delete-DeliveryOptimizationCache -Force\ndism /online /cleanup-image /startcomponentcleanup",
+      "verify": "Re-run Get-PSDrive C to confirm at least 15-20 GB free. Note: /startcomponentcleanup removes superseded update rollback packages (updates remain intact).",
+      "escalate": "Escalate to Endpoint/Storage Admin if system volume is provisioned <128 GB on a shared kiosk or an EDR/security agent log directory is growing uncontrollably.",
+      "keywords": "disk space c drive full winsxs temp delivery optimization cleanmgr"
+    },
+    {
+      "id": "wp-win-11",
+      "pack": "Windows & M365",
+      "category": "Network, VPN & Print",
+      "os": [
+        "windows"
+      ],
+      "title": "Split-Tunnel VPN & NRPT Internal DNS Resolution Failure",
+      "symptom": "VPN connects and public internet works, but internal intranet sites, RDP hosts, or file servers fail to resolve.",
+      "diagCmd": "Get-DnsClientNrptPolicy\nResolve-DnsName internal-host.corp.local\nGet-NetRoute -DestinationPrefix 10.0.0.0/8 -ErrorAction SilentlyContinue",
+      "diagNote": "Verify whether the Name Resolution Policy Table (NRPT) directs corporate DNS suffixes to the VPN tunnel DNS server rather than home ISP DNS.",
+      "blast": "Flushing DNS cache is safe and non-disruptive; avoid resetting Winsock/TCP-IP stack remotely over an active VPN session (drops connection).",
+      "fixCmd": "Clear-DnsClientCache\nRegister-DnsClient",
+      "verify": "Test Test-NetConnection internal-host.corp.local -Port 445 (or 3389 / 443) to confirm both DNS resolution and TCP reachability over the VPN interface.",
+      "escalate": "Escalate to Network/VPN Engineering if Get-DnsClientNrptPolicy is missing corporate namespace rules or home ISP subnet (e.g. 192.168.1.0/24) overlaps corporate RFC1918 routing.",
+      "keywords": "vpn nrpt resolve-dnsname ipconfig flushdns split tunnel intranet"
+    },
+    {
+      "id": "wp-win-12",
+      "pack": "Windows & M365",
+      "category": "Network, VPN & Print",
+      "os": [
+        "windows"
+      ],
+      "title": "Stuck Print Queue & Print Spooler Service Recovery",
+      "symptom": "Print jobs stuck on 'Deleting' or 'Error - Printing', blocking all subsequent jobs on the workstation.",
+      "diagCmd": "Get-Service Spooler\nGet-Printer | Get-PrintJob -ErrorAction SilentlyContinue | Select-Object PrinterName, Id, DocumentName, JobStatus\nGet-ChildItem \"$env:WINDIR\\System32\\spool\\PRINTERS\"",
+      "diagNote": "Inspect queued .SPL (spool) and .SHD (shadow) files and confirm whether the printer port points to a local IP or central print server.",
+      "blast": "Clearing spool\\PRINTERS deletes all pending local print jobs on this PC (never run on a shared print server without approval).",
+      "fixCmd": "Stop-Service -Name Spooler -Force\nRemove-Item \"$env:WINDIR\\System32\\spool\\PRINTERS\\*\" -Force -ErrorAction SilentlyContinue\nStart-Service -Name Spooler",
+      "verify": "Confirm Get-Service Spooler shows Running and send a test page via rundll32 printui.dll,PrintUIEntry /k /n \"PrinterName\".",
+      "escalate": "Escalate to Print/Infrastructure team if Point-and-Print RPC errors (0x0000011b / 0x00000709) occur across endpoints or the shared print server queue is stalled.",
+      "keywords": "print spooler spoolsv printers queue stuck deleting 0x0000011b 0x00000709"
+    },
+    {
+      "id": "wp-gcp-01",
+      "pack": "GCP & GCS",
+      "category": "GCS & Storage",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "GCS 403 AccessDenied & Uniform Bucket-Level Access Mismatch",
+      "symptom": "App or service account gets 403 Caller does not have storage.objects.get/create access on a Cloud Storage bucket.",
+      "diagCmd": "gcloud storage buckets describe gs://BUCKET_NAME --format='yaml(iamConfiguration,location,storageClass)'\ngcloud storage buckets get-iam-policy gs://BUCKET_NAME\ngcloud asset search-all-iam-policies --scope=projects/PROJECT_ID --query='policy:SERVICE_ACCOUNT_EMAIL'",
+      "diagNote": "Check whether uniformBucketLevelAccess.enabled is true (legacy object ACLs are ignored) and verify project-level vs. bucket-level IAM bindings.",
+      "blast": "Grant the narrowest role (roles/storage.objectViewer or roles/storage.objectCreator) on the specific bucket — never roles/storage.admin or project-wide Editor.",
+      "fixCmd": "gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \\\n  --member='serviceAccount:SA_NAME@PROJECT_ID.iam.gserviceaccount.com' \\\n  --role='roles/storage.objectViewer'",
+      "verify": "Test with gcloud storage ls gs://BUCKET_NAME --impersonate-service-account=SA_EMAIL. Rollback: replace add-iam-policy-binding with remove-iam-policy-binding.",
+      "escalate": "Escalate to Cloud Security / Platform Admin if VPC Service Controls (VPC-SC) perimeter logs show NO_MATCHING_ACCESS_LEVEL in Cloud Audit Logs.",
+      "keywords": "gcp gcs bucket 403 accessdenied uniform bucket-level access acl iam storage.objects.get vpc-sc"
+    },
+    {
+      "id": "wp-gcp-02",
+      "pack": "GCP & GCS",
+      "category": "GCS & Storage",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "GCS Signed URL SignatureDoesNotMatch & Browser CORS Blocks",
+      "symptom": "Direct browser uploads/downloads via GCS Signed URLs fail with SignatureDoesNotMatch or CORS preflight errors.",
+      "diagCmd": "gcloud storage buckets describe gs://BUCKET_NAME --format='json(cors)'\ngcloud iam service-accounts keys list --iam-account=SA_NAME@PROJECT_ID.iam.gserviceaccount.com",
+      "diagNote": "Verify bucket CORS JSON includes the exact origin, HTTP method (PUT/GET), and custom headers (Content-Type, x-goog-*) sent by the client.",
+      "blast": "Updating bucket CORS overwrites existing CORS rules — export current JSON first before applying updated rules.",
+      "fixCmd": "gcloud storage buckets describe gs://BUCKET_NAME --format='json(cors)' > cors_backup.json\ngcloud storage buckets update gs://BUCKET_NAME --cors-file=cors_updated.json",
+      "verify": "Test preflight with curl -I -X OPTIONS -H 'Origin: https://app.example.com' -H 'Access-Control-Request-Method: PUT' 'SIGNED_URL'. Rollback: reapply cors_backup.json.",
+      "escalate": "Escalate to Application / Identity team if V4 signing fails due to iamcredentials.googleapis.com disabled or workload clock skew >5 mins.",
+      "keywords": "gcp gcs signed url signaturedoesnotmatch cors 403 expiration clock skew iamcredentials"
+    },
+    {
+      "id": "wp-gcp-03",
+      "pack": "GCP & GCS",
+      "category": "GCS & Storage",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "Unexpected GCS Storage/Egress Spike & Noncurrent Version Bloat",
+      "symptom": "Monthly GCS bill spikes due to invisible soft-deleted/noncurrent object versions or cross-region egress.",
+      "diagCmd": "gcloud storage buckets describe gs://BUCKET_NAME --format='yaml(versioning,softDeletePolicy,lifecycle,location)'\ngcloud storage du gs://BUCKET_NAME --all-versions --readable-sizes --summarize",
+      "diagNote": "Compare live size vs. --all-versions size; buckets with Object Versioning + 7-day Soft Delete retain every overwritten object.",
+      "blast": "Lifecycle delete rules permanently purge expired noncurrent versions — verify compliance/legal hold requirements before enabling.",
+      "fixCmd": "gcloud storage buckets update gs://BUCKET_NAME --lifecycle-file=lifecycle_cleanup.json",
+      "verify": "Confirm lifecycle JSON appears under gcloud storage buckets describe gs://BUCKET_NAME --format='yaml(lifecycle)' (runs asynchronously within 24h). Rollback: --clear-lifecycle.",
+      "escalate": "Escalate to FinOps / Data Owner if cross-region replication or BigQuery/Dataflow jobs in a different region are driving multi-TB egress.",
+      "keywords": "gcp gcs egress cost lifecycle versioning soft delete retention lock finops"
+    },
+    {
+      "id": "wp-gcp-04",
+      "pack": "GCP & GCS",
+      "category": "IAM & Org Policy",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "GCP IAM Permission Denied & Org Policy Constraint Blocks",
+      "symptom": "Deployment or API call fails with PERMISSION_DENIED or Constraint constraints/... violated even for Project Owners.",
+      "diagCmd": "gcloud policy-intelligence troubleshoot-policy iam //cloudresourcemanager.googleapis.com/projects/PROJECT_ID \\\n  --principal-email=PRINCIPAL_EMAIL \\\n  --permission=PERMISSION_NAME\ngcloud resource-manager org-policies describe constraints/iam.disableServiceAccountKeyCreation --project=PROJECT_ID --effective",
+      "diagNote": "troubleshoot-policy pinpoints exact missing permissions and conditional IAM expressions; Org Policies override even Owner roles.",
+      "blast": "Never weaken Org Policies globally; request a scoped project-level exception or switch to Workload Identity / short-lived impersonated tokens.",
+      "fixCmd": "gcloud auth print-access-token --impersonate-service-account=SA_NAME@PROJECT_ID.iam.gserviceaccount.com",
+      "verify": "Re-run troubleshoot-policy to confirm access: GRANTED for the target resource and principal.",
+      "escalate": "Escalate to Org Admin / Cloud Security if a Folder/Org-level Org Policy (e.g. compute.vmExternalIpAccess or iam.allowedPolicyMemberDomains) blocks the workload.",
+      "keywords": "gcp iam policy troubleshoot org policy constraint denial workload identity federation"
+    },
+    {
+      "id": "wp-gcp-05",
+      "pack": "GCP & GCS",
+      "category": "VPC & Load Balancing",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "Compute Engine SSH / Internal Port Blocked (Firewall & IAP Check)",
+      "symptom": "Cannot SSH to a private VM or internal service times out across subnets/VPCs.",
+      "diagCmd": "gcloud compute firewall-rules list --filter='network:VPC_NAME' --format='table(name,direction,priority,sourceRanges,allowed,targetTags)'\ngcloud compute instances describe VM_NAME --zone=ZONE --format='yaml(networkInterfaces,tags)'",
+      "diagNote": "Identity-Aware Proxy (IAP) TCP forwarding requires an ingress allow rule from 35.235.240.0/20 on TCP 22/3389 matching the VM's network tag or service account.",
+      "blast": "Scope the firewall rule strictly to 35.235.240.0/20 and a target tag — never open 0.0.0.0/0 to port 22 or 3389.",
+      "fixCmd": "gcloud compute firewall-rules create allow-ssh-iap \\\n  --network=VPC_NAME --direction=INGRESS --action=ALLOW \\\n  --rules=tcp:22 --source-ranges=35.235.240.0/20 --target-tags=iap-ssh",
+      "verify": "Run gcloud compute ssh VM_NAME --zone=ZONE --tunnel-through-iap or Network Intelligence Connectivity Tests. Rollback: gcloud compute firewall-rules delete allow-ssh-iap.",
+      "escalate": "Escalate to Network Engineering if Shared VPC host project firewall policies or Cloud Router BGP/VPN routes drop cross-region traffic.",
+      "keywords": "gcp vpc firewall connectivity tests ssh iap 35.235.240.0/20 route nat"
+    },
+    {
+      "id": "wp-gcp-06",
+      "pack": "GCP & GCS",
+      "category": "VPC & Load Balancing",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "GCP HTTP(S) Load Balancer 502 / Unhealthy Backend Probes",
+      "symptom": "External HTTPS Load Balancer returns 502 Bad Gateway (backend_connection_closed_before_data_sent_to_client) or marks healthy VMs unhealthy.",
+      "diagCmd": "gcloud compute backend-services get-health BACKEND_SERVICE --global\ngcloud compute firewall-rules list --filter='sourceRanges:(130.211.0.0/22 OR 35.191.0.0/16)'",
+      "diagNote": "Google health check probers originate from 130.211.0.0/22 and 35.191.0.0/16; if blocked by VPC firewall, all backends fail health checks.",
+      "blast": "Ensure health check probe path returns HTTP 200 without redirecting to HTTPS/login, and backend keepalive timeout exceeds 600s (GCP LB idle timeout).",
+      "fixCmd": "gcloud compute firewall-rules create allow-gcp-health-checks \\\n  --network=VPC_NAME --direction=INGRESS --action=ALLOW \\\n  --rules=tcp:80,tcp:8080 --source-ranges=130.211.0.0/22,35.191.0.0/16",
+      "verify": "Confirm get-health transitions from UNHEALTHY to HEALTHY within 30-60 seconds. Rollback: delete the added firewall rule if mis-scoped.",
+      "escalate": "Escalate to Platform/App team if Cloud Armor WAF rules return 403/502 or backend TLS SNI/certificate validation fails.",
+      "keywords": "gcp cloud load balancer 502 504 backend health check 130.211.0.0/22 35.191.0.0/16 cloud armor"
+    },
+    {
+      "id": "wp-gcp-07",
+      "pack": "GCP & GCS",
+      "category": "Compute, GKE & Run",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "Cloud Run Revision Failed to Start / Port 8080 & Memory Limit",
+      "symptom": "Cloud Run deploy fails with 'Container failed to start and listen on the port defined by PORT=8080' or terminates with HTTP 503.",
+      "diagCmd": "gcloud run services describe SERVICE_NAME --region=REGION --format='yaml(status,spec.template.spec.containers)'\ngcloud logging read 'resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"SERVICE_NAME\" AND severity>=ERROR' --limit=20 --format='value(timestamp,textPayload)'",
+      "diagNote": "Verify container binds to 0.0.0.0:$PORT (not 127.0.0.1) and check logs for OOM kills (memory limit exceeded).",
+      "blast": "Routing 100% traffic back to a prior revision is instant and zero-downtime if a bad image was just deployed.",
+      "fixCmd": "gcloud run services update-traffic SERVICE_NAME --region=REGION --to-revisions=PREVIOUS_REVISION=100",
+      "verify": "Curl the Cloud Run service URL and verify status.traffic points 100% to the healthy revision.",
+      "escalate": "Escalate to App/Platform team if Serverless VPC Access connector is saturated (/28 subnet out of IPs) or Cloud SQL Auth Proxy socket fails.",
+      "keywords": "gcp cloud run container failed to start port 8080 memory cold start revision 503"
+    },
+    {
+      "id": "wp-gcp-08",
+      "pack": "GCP & GCS",
+      "category": "Compute, GKE & Run",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "Compute Engine / GKE Boot Hang, Quota Exhaustion & Serial Console",
+      "symptom": "VM shows RUNNING in console but refuses SSH/app traffic, or instance group/GKE node pool fails to scale.",
+      "diagCmd": "gcloud compute instances get-serial-port-output VM_NAME --zone=ZONE --port=1 | tail -n 50\ngcloud compute regions describe REGION --format='yaml(quotas)'",
+      "diagNote": "Serial port 1 reveals kernel panics, full root disks (No space left on device), or broken /etc/fstab mounts without needing network access.",
+      "blast": "Resizing a persistent disk is online and non-destructive, but shrinking is impossible; snapshot before detaching a boot disk for rescue.",
+      "fixCmd": "gcloud compute disks snapshot DISK_NAME --zone=ZONE --snapshot-names=rescue-snap-$(date +%Y%m%d)\ngcloud compute disks resize DISK_NAME --zone=ZONE --size=50GB",
+      "verify": "Reboot or SSH into the VM and run df -h / to confirm filesystem expanded (or sudo resize2fs /dev/sda1). Rollback: restore from rescue-snap-*.",
+      "escalate": "Escalate to Cloud Platform/FinOps if regional CPU/GPU/IP quota is exhausted or stockout (ZONE_RESOURCE_POOL_EXHAUSTED) requires multi-zone fallback.",
+      "keywords": "gcp gke autopilot standard node quota serial port output disk full preemption"
+    },
+    {
+      "id": "wp-aws-01",
+      "pack": "AWS",
+      "category": "IAM, STS & SCP",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "AWS AccessDenied — Explicit Deny, SCP, Permission Boundary or Session Policy",
+      "symptom": "CLI/SDK fails with AccessDenied even though the IAM user/role has an attached policy allowing the action.",
+      "diagCmd": "aws sts get-caller-identity\naws iam simulate-principal-policy \\\n  --policy-source-arn arn:aws:iam::ACCOUNT_ID:role/ROLE_NAME \\\n  --action-names s3:GetObject \\\n  --resource-arns arn:aws:s3:::BUCKET_NAME/*",
+      "diagNote": "simulate-principal-policy shows whether evaluation failed via implicitDeny or explicitDeny (check AWS Organizations SCPs, Permission Boundaries, or VPC Endpoint policies).",
+      "blast": "Never attach AdministratorAccess to bypass denials; decode encoded authorization failure messages first to pinpoint the exact missing action/condition.",
+      "fixCmd": "aws sts decode-authorization-message --encoded-message \"ENCODED_BLOB\" --query DecodedMessage --output text",
+      "verify": "Re-run simulate-principal-policy after attaching the scoped least-privilege statement to confirm allowed.",
+      "escalate": "Escalate to AWS Organizations / Security Admin if an Org SCP (e.g. aws:RequestedRegion restriction) or cross-account KMS key policy blocks access.",
+      "keywords": "aws sts get-caller-identity iam simulate-principal-policy accessdenied scp permission boundary decode"
+    },
+    {
+      "id": "wp-aws-02",
+      "pack": "AWS",
+      "category": "VPC, SG & NACL",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "VPC Traffic Blackhole — Security Group vs. Stateless NACL vs. Route Table",
+      "symptom": "EC2/ECS/RDS connection hangs with timeout despite Security Group allowing inbound port.",
+      "diagCmd": "aws ec2 describe-route-tables --filters Name=association.subnet-id,Values=SUBNET_ID\naws ec2 describe-network-acls --filters Name=association.subnet-id,Values=SUBNET_ID\naws ec2 describe-security-groups --group-ids SG_ID",
+      "diagNote": "NACLs are stateless: inbound port 443 requires an outbound NACL allow rule for ephemeral ports 1024-65535. Private subnets need a NAT Gateway route (0.0.0.0/0 -> nat-...) or VPC Endpoints.",
+      "blast": "Use VPC Reachability Analyzer (non-destructive control-plane path trace — sends zero live packets) before modifying production NACLs or route tables.",
+      "fixCmd": "aws ec2 create-network-insights-path --source ENI_OR_INSTANCE_ID --destination TARGET_ID --protocol tcp --destination-port 443\naws ec2 start-network-insights-analysis --network-insights-path-id nip-XXXXXXXX",
+      "verify": "Inspect aws ec2 describe-network-insights-analyses for NetworkPathFound: true and exact blocking hop if false. Rollback: delete temporary insights path.",
+      "escalate": "Escalate to Network/Core Infra if AWS Transit Gateway route tables, Direct Connect BGP advertisements, or AWS Network Firewall drop cross-VPC traffic.",
+      "keywords": "aws vpc reachability analyzer security group nacl route table igw nat gateway timeout"
+    },
+    {
+      "id": "wp-aws-03",
+      "pack": "AWS",
+      "category": "VPC, SG & NACL",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "ALB / NLB 502 Bad Gateway & 504 Gateway Timeout Triage",
+      "symptom": "Application Load Balancer returns HTTP 502 or 504 intermittently or marks all targets unhealthy.",
+      "diagCmd": "aws elbv2 describe-target-health --target-group-arn TARGET_GROUP_ARN\naws elbv2 describe-load-balancer-attributes --load-balancer-arn ALB_ARN",
+      "diagNote": "502 usually means target reset the connection or returned malformed HTTP headers; 504 means target exceeded ALB idle timeout (default 60s) or SG blocks ALB-to-target traffic.",
+      "blast": "Ensure backend HTTP keep-alive timeout is strictly greater than ALB idle timeout (e.g. 65s-75s vs. 60s ALB) to prevent race-condition 502s.",
+      "fixCmd": "aws elbv2 modify-load-balancer-attributes --load-balancer-arn ALB_ARN --attributes Key=idle_timeout.timeout_seconds,Value=120",
+      "verify": "Monitor ALB CloudWatch metrics HTTPCode_ELB_502_Count and TargetResponseTime over 10 minutes. Rollback: reset idle_timeout.timeout_seconds to 60.",
+      "escalate": "Escalate to App/Platform team if target CPU/thread pool is saturated or ACM certificate renewal / TLS cipher policy mismatches client.",
+      "keywords": "aws alb nlb 502 503 504 target group unhealthy deregistration idle timeout"
+    },
+    {
+      "id": "wp-aws-04",
+      "pack": "AWS",
+      "category": "S3, KMS & EFS",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "S3 403 Access Denied on SSE-KMS Encrypted Objects & Bucket Policies",
+      "symptom": "Principal has s3:GetObject or s3:PutObject allowed in IAM, yet S3 still returns 403 Access Denied.",
+      "diagCmd": "aws s3api get-bucket-policy --bucket BUCKET_NAME\naws s3api get-bucket-encryption --bucket BUCKET_NAME\naws s3api get-public-access-block --bucket BUCKET_NAME",
+      "diagNote": "If objects use customer-managed SSE-KMS keys, the principal ALSO needs kms:Decrypt / kms:GenerateDataKey in both IAM and the KMS Key Policy (especially cross-account).",
+      "blast": "Never disable S3 Block Public Access on internal data buckets; inspect bucket policy Deny statements (e.g. enforcing aws:SecureTransport HTTPS-only).",
+      "fixCmd": "aws kms describe-key --key-id KEY_ID\naws kms get-key-policy --key-id KEY_ID --policy-name default --output text",
+      "verify": "Test object head/get via aws s3api head-object --bucket BUCKET_NAME --key OBJECT_KEY using the target role.",
+      "escalate": "Escalate to Security/Key Admin if a cross-account KMS key policy lacks the consumer account root or S3 VPC Endpoint policy restricts bucket access.",
+      "keywords": "aws s3 403 access denied kms key policy sse-kms bucket policy block public access"
+    },
+    {
+      "id": "wp-aws-05",
+      "pack": "AWS",
+      "category": "S3, KMS & EFS",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "EBS gp2/gp3 IOPS Throttling, Volume Full & EFS Burst Credit Exhaustion",
+      "symptom": "EC2 disk latency spikes (high await), filesystem fills up, or shared EFS mounts stall under load.",
+      "diagCmd": "aws ec2 describe-volumes --volume-ids VOL_ID --query 'Volumes[*].{ID:VolumeId,Type:VolumeType,Size:Size,IOPS:Iops,Throughput:Throughput,State:State}'\naws efs describe-file-systems --file-system-id FS_ID",
+      "diagNote": "Legacy gp2 volumes <1 TB rely on burst credits (3 IOPS/GB baseline); migrating to gp3 gives 3,000 baseline IOPS immediately at ~20% lower cost.",
+      "blast": "modify-volume is online with zero downtime, but AWS enforces a 6-hour cooldown between modifications on the same EBS volume.",
+      "fixCmd": "aws ec2 modify-volume --volume-id VOL_ID --volume-type gp3 --iops 3000 --throughput 125",
+      "verify": "Poll aws ec2 describe-volumes-modifications --volume-ids VOL_ID until ModificationState reaches optimizing or completed.",
+      "escalate": "Escalate to Platform/FinOps if sustained IOPS >16,000 requires io2 Block Express or EFS needs Provisioned Throughput mode.",
+      "keywords": "aws ebs volume full gp2 gp3 iops burst balance efs throughput credit"
+    },
+    {
+      "id": "wp-aws-06",
+      "pack": "AWS",
+      "category": "EC2, ECS & Lambda",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "EC2 Instance Status Check 1/2 Failed & SSM Session Manager Triage",
+      "symptom": "EC2 shows Running but Instance Status Check fails (1/2 checks passed) and SSH/RDP is unreachable.",
+      "diagCmd": "aws ec2 describe-instance-status --instance-ids i-XXXXXXXX\naws ec2 get-console-screenshot --instance-id i-XXXXXXXX --wake-up\naws ssm describe-instance-information --filters Key=InstanceIds,Values=i-XXXXXXXX",
+      "diagNote": "System check failure = AWS host hardware issue (stop/start migrates hypervisor); Instance check failure = guest OS kernel panic, full disk, or broken NIC/fstab.",
+      "blast": "Stopping an instance wipes ephemeral Instance Store volumes and changes unassociated public IPv4 addresses — use Elastic IP or ASG replacement where applicable.",
+      "fixCmd": "aws ec2 reboot-instances --instance-ids i-XXXXXXXX",
+      "verify": "Wait 2-3 minutes and re-run describe-instance-status until both SystemStatus and InstanceStatus report ok.",
+      "escalate": "Escalate to Compute/Platform team if reboot fails — detach root EBS volume and attach to a rescue EC2 instance in the same AZ to repair logs/fstab.",
+      "keywords": "aws ec2 status check 1/2 2/2 instance reachability ssm session manager console screenshot"
+    },
+    {
+      "id": "wp-aws-07",
+      "pack": "AWS",
+      "category": "EC2, ECS & Lambda",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "ECS / Fargate Task Stopped — Exit Code 137 (OOM) & Image Pull Errors",
+      "symptom": "ECS service tasks repeatedly start and stop before registering with the Load Balancer.",
+      "diagCmd": "aws ecs describe-services --cluster CLUSTER_NAME --services SERVICE_NAME --query 'services[0].events[0:5]'\naws ecs describe-tasks --cluster CLUSTER_NAME --tasks TASK_ARN --query 'tasks[0].{LastStatus:lastStatus,StoppedReason:stoppedReason,Containers:containers[*].{Name:name,ExitCode:exitCode,Reason:reason}}'",
+      "diagNote": "ExitCode: 137 = container killed by Linux OOM killer (SIGKILL); CannotPullContainerError = missing NAT route, ECR VPC endpoint, or task execution role ECR permissions.",
+      "blast": "Force a new deployment only after fixing task definition memory/env/IAM — redeploying an OOM container unchanged causes perpetual churn.",
+      "fixCmd": "aws ecs update-service --cluster CLUSTER_NAME --service SERVICE_NAME --force-new-deployment",
+      "verify": "Check describe-services until runningCount == desiredCount and deployment rollout state is COMPLETED.",
+      "escalate": "Escalate to App/DevOps team if application heap/worker concurrency exceeds Fargate task memory limits.",
+      "keywords": "aws ecs fargate stopped reason essential container exited exit code 137 oom task ecr"
+    },
+    {
+      "id": "wp-aws-08",
+      "pack": "AWS",
+      "category": "EC2, ECS & Lambda",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "AWS Lambda Throttling (429), Timeout & VPC ENI Exhaustion",
+      "symptom": "Lambda invocations fail with TooManyRequestsException (429) or time out while connecting to RDS/external APIs.",
+      "diagCmd": "aws lambda get-function-configuration --function-name FUNC_NAME --query '{Timeout:Timeout,Memory:MemorySize,VpcConfig:VpcConfig,State:State}'\naws lambda get-function-concurrency --function-name FUNC_NAME",
+      "diagNote": "Check if ReservedConcurrentExecutions is 0 (throttles 100% of invocations) or if a VPC-attached Lambda lacks a NAT Gateway / VPC Endpoint for AWS APIs.",
+      "blast": "Raising Lambda memory proportionally increases vCPU and network bandwidth — often reducing total duration and cost simultaneously.",
+      "fixCmd": "aws lambda update-function-configuration --function-name FUNC_NAME --memory-size 1024 --timeout 30",
+      "verify": "Invoke a dry-run/test payload via aws lambda invoke --function-name FUNC_NAME /tmp/out.json and check CloudWatch Duration & Throttles.",
+      "escalate": "Escalate to Cloud Platform/FinOps if account-wide regional Lambda concurrency quota (default 1,000) needs a Service Quotas increase.",
+      "keywords": "aws lambda throttling 429 toomanyrequestsexception reserved concurrency eni cold start timeout"
+    },
+    {
+      "id": "wp-az-01",
+      "pack": "Azure",
+      "category": "RBAC, Entra & Policy",
+      "os": [
+        "cloud",
+        "windows"
+      ],
+      "title": "Azure AuthorizationFailed (403) & Azure Policy RequestDisallowedByPolicy",
+      "symptom": "Portal, CLI, or Managed Identity deployment fails with AuthorizationFailed or RequestDisallowedByPolicy.",
+      "diagCmd": "az account show --output table\naz role assignment list --assignee PRINCIPAL_OBJECT_ID --all --include-inherited --output table\naz policy state list --resource-group RG_NAME --filter \"ComplianceState eq 'NonCompliant'\" --output table",
+      "diagNote": "Verify active subscription context (az account show), check inherited Management Group RBAC denials, and inspect non-compliant Azure Policy definitions.",
+      "blast": "Assign scoped resource-group or resource-level RBAC roles (e.g. Storage Blob Data Reader — Management Plane Contributor does NOT grant data-plane Blob/Key Vault access).",
+      "fixCmd": "az role assignment create --assignee PRINCIPAL_OBJECT_ID \\\n  --role 'Storage Blob Data Reader' \\\n  --scope /subscriptions/SUB_ID/resourceGroups/RG_NAME/providers/Microsoft.Storage/storageAccounts/STORAGE_NAME",
+      "verify": "Wait ~60s for RBAC propagation and re-test using az storage blob list --auth-mode login. Rollback: az role assignment delete.",
+      "escalate": "Escalate to Azure Platform / Governance Admin if a Management Group Deny assignment or Subscription-level Azure Policy blocks the resource type/region.",
+      "keywords": "azure rbac authorizationfailed 403 role assignment policy deny managed identity storage blob data reader"
+    },
+    {
+      "id": "wp-az-02",
+      "pack": "Azure",
+      "category": "VNet, NSG & Watcher",
+      "os": [
+        "cloud",
+        "linux",
+        "windows"
+      ],
+      "title": "Azure VNet Connectivity — Effective NSG Rules & Next-Hop Route Trace",
+      "symptom": "VM or App Service VNet integration cannot reach an on-premises server, peered VNet, or Azure PaaS endpoint.",
+      "diagCmd": "az network nic show-effective-route-table --resource-group RG_NAME --name NIC_NAME --output table\naz network nic list-effective-nsg --resource-group RG_NAME --name NIC_NAME --output table\naz network watcher show-next-hop --resource-group RG_NAME --vm VM_NAME --source-ip 10.1.0.4 --dest-ip 10.2.0.5",
+      "diagNote": "show-effective-route-table exposes User-Defined Routes (UDRs) overriding system routes; list-effective-nsg shows combined subnet + NIC NSG priorities.",
+      "blast": "Use Network Watcher test-ip-flow (control-plane packet simulation) to prove which NSG rule allows/denies traffic before editing rules.",
+      "fixCmd": "az network watcher test-ip-flow --resource-group RG_NAME --vm VM_NAME \\\n  --direction Inbound --protocol TCP --local 10.1.0.4:443 --remote 10.2.0.5:50000",
+      "verify": "Confirm access: Allow and exact ruleName in output; run az network watcher test-connectivity for end-to-end TCP probe.",
+      "escalate": "Escalate to Network Engineering if NextHopType points to an Azure Firewall / NVA appliance dropping traffic or ExpressRoute/VPN Gateway BGP routes are missing.",
+      "keywords": "azure network watcher test-ip-flow show-next-hop effective nsg udr peering vnet"
+    },
+    {
+      "id": "wp-az-03",
+      "pack": "Azure",
+      "category": "VNet, NSG & Watcher",
+      "os": [
+        "cloud"
+      ],
+      "title": "Azure Application Gateway 502 Bad Gateway & Backend Health Probes",
+      "symptom": "Azure Application Gateway v2 returns 502 Bad Gateway to clients.",
+      "diagCmd": "az network application-gateway show-backend-health --resource-group RG_NAME --name APPGW_NAME --output table",
+      "diagNote": "show-backend-health displays the exact HTTP status and probe error (backend TLS CN mismatch, NSG blocking GatewayManager ports 65200-65535, or HTTP 401/403 on probe path).",
+      "blast": "Application Gateway v2 subnets MUST allow inbound GatewayManager service tag on ports 65200-65535 — blocking it breaks data-plane routing.",
+      "fixCmd": "az network nsg rule create --resource-group RG_NAME --nsg-name APPGW_NSG \\\n  --name Allow-GatewayManager --priority 110 --direction Inbound --access Allow \\\n  --protocol Tcp --source-address-prefixes GatewayManager --destination-port-ranges 65200-65535",
+      "verify": "Re-run show-backend-health after 60s to verify Healthy status. Rollback: delete the NSG rule if unnecessary.",
+      "escalate": "Escalate to App/Security team if WAF v2 prevention mode rules block legitimate payloads or backend private root CA certificate is untrusted.",
+      "keywords": "azure application gateway front door 502 bad gateway backend health probe ssl gatewaymanager 65200-65535"
+    },
+    {
+      "id": "wp-az-04",
+      "pack": "Azure",
+      "category": "Storage & Private Link",
+      "os": [
+        "cloud",
+        "windows",
+        "linux"
+      ],
+      "title": "Azure Storage 403 Firewall / Private Endpoint DNS Split-Horizon Failure",
+      "symptom": "Storage calls fail with AuthorizationFailure when public network access is restricted.",
+      "diagCmd": "az storage account show --resource-group RG_NAME --name STORAGE_NAME --query '{PublicAccess:publicNetworkAccess,NetworkRuleSet:networkRuleSet,AllowSharedKey:allowSharedKeyAccess}'\nnslookup STORAGE_NAME.blob.core.windows.net",
+      "diagNote": "If nslookup returns a public 20.x.x.x IP instead of a 10.x.x.x private IP, the VNet is missing a link to privatelink.blob.core.windows.net Private DNS Zone.",
+      "blast": "Azure Storage firewall IP rules do NOT allow traffic from VMs in the same Azure region unless Virtual Network Service Endpoints or Private Endpoints are used.",
+      "fixCmd": "az network private-dns link vnet create --resource-group RG_NAME \\\n  --zone-name privatelink.blob.core.windows.net --name vnet-link \\\n  --virtual-network VNET_ID --registration-enabled false",
+      "verify": "Re-run nslookup STORAGE_NAME.blob.core.windows.net from the VM to confirm resolution to the private endpoint IP. Rollback: az network private-dns link vnet delete.",
+      "escalate": "Escalate to Core Network / DNS team if on-premises DNS forwarders fail to forward *.blob.core.windows.net to Azure Private DNS Resolver.",
+      "keywords": "azure storage 403 authorizationfailure firewall private endpoint dns privatelink split-horizon"
+    },
+    {
+      "id": "wp-az-05",
+      "pack": "Azure",
+      "category": "VM, App Service & AKS",
+      "os": [
+        "cloud",
+        "linux",
+        "windows"
+      ],
+      "title": "Azure VM Unresponsive — Boot Diagnostics, Run-Command & Host Redeploy",
+      "symptom": "Azure VM shows Running but RDP/SSH fails and VM agent heartbeat is degraded.",
+      "diagCmd": "az vm get-instance-view --resource-group RG_NAME --name VM_NAME --query 'instanceView.{Statuses:statuses,VmAgent:vmAgent}'\naz vm boot-diagnostics get-boot-log --resource-group RG_NAME --name VM_NAME | tail -n 50",
+      "diagNote": "Boot diagnostics reveals OS boot errors, Windows update hangs, or Linux fstab/SSH daemon crashes without requiring network access.",
+      "blast": "az vm run-command executes inside the guest via the Azure VM Agent (bypasses NSG/SSH/RDP); az vm redeploy moves the VM to a healthy host node (wipes temporary D:/ or /mnt disk).",
+      "fixCmd": "az vm run-command invoke --resource-group RG_NAME --name VM_NAME \\\n  --command-id RunShellScript --scripts 'systemctl status sshd; df -h /'",
+      "verify": "Confirm VmAgent.statuses shows Ready and SSH/RDP port responds via Network Watcher.",
+      "escalate": "Escalate to Azure Compute/Platform team if az vm redeploy fails or OS disk swap is required to repair boot partition offline.",
+      "keywords": "azure vm boot diagnostics serial console redeploy run-command agent"
+    },
+    {
+      "id": "wp-az-06",
+      "pack": "Azure",
+      "category": "VM, App Service & AKS",
+      "os": [
+        "cloud"
+      ],
+      "title": "Azure App Service 502 / 503 & Outbound SNAT Port Exhaustion",
+      "symptom": "App Service throws intermittent outbound socket/HTTP timeouts or HTTP 502/503 under traffic spikes.",
+      "diagCmd": "az webapp show --resource-group RG_NAME --name APP_NAME --query '{State:state,OutboundIps:outboundIpAddresses,VnetSubnet:virtualNetworkSubnetId}'\naz webapp log tail --resource-group RG_NAME --name APP_NAME",
+      "diagNote": "Creating new HttpClient/DB connections per request exhausts App Service's ~128 pre-allocated outbound SNAT ports per instance.",
+      "blast": "Enabling VNet Integration + NAT Gateway gives 64,512 outbound SNAT ports per public IP and static outbound IP addresses.",
+      "fixCmd": "az webapp restart --resource-group RG_NAME --name APP_NAME",
+      "verify": "Check App Service Diagnostics -> Availability and Performance -> SNAT Port Exhaustion and live HTTP 200 responses.",
+      "escalate": "Escalate to App/Platform team to refactor client connection pooling or attach a VNet NAT Gateway.",
+      "keywords": "azure app service webapp 500 502 503 snat port exhaustion kudu health check"
+    },
+    {
+      "id": "wp-az-07",
+      "pack": "Azure",
+      "category": "VM, App Service & AKS",
+      "os": [
+        "cloud",
+        "linux"
+      ],
+      "title": "AKS Node NotReady & Azure CNI Subnet IP Exhaustion",
+      "symptom": "AKS pods stay in Pending with FailedCreatePodSandBox: failed to allocate for range 0: no IP addresses available.",
+      "diagCmd": "az aks show --resource-group RG_NAME --name AKS_NAME --query '{PowerState:powerState,ProvisioningState:provisioningState,NetworkProfile:networkProfile}'\naz network vnet subnet show --ids SUBNET_ID --query '{AddressPrefix:addressPrefix,IpConfigurationsCount:length(ipConfigurations)}'",
+      "diagNote": "Azure CNI pre-allocates maxPods (default 30-110) IPs per node from the VNet subnet; a /24 subnet (251 usable IPs) runs out at just 8 nodes with 30 pods each.",
+      "blast": "Scaling up a node pool when subnet IPs are exhausted leaves new nodes stuck; add a new node pool on a larger secondary subnet instead.",
+      "fixCmd": "az aks nodepool add --resource-group RG_NAME --cluster-name AKS_NAME \\\n  --name poolv2 --vnet-subnet-id NEW_LARGE_SUBNET_ID --node-count 2",
+      "verify": "Run kubectl get nodes -o wide and confirm new nodes transition to Ready and pending pods schedule.",
+      "escalate": "Escalate to Cloud Platform/Network Admin to migrate cluster networking to Azure CNI Overlay or expand VNet address space.",
+      "keywords": "azure aks kubernetes node notready subnet ip exhaustion cni pod pending"
+    },
+    {
+      "id": "wp-soc-01",
+      "pack": "SOC & Security",
+      "category": "Blue Team (SOC)",
+      "os": [
+        "linux"
+      ],
+      "title": "Blue-Team Log Triage, Brute Force & Persistence Hunt",
+      "symptom": "User reports 'weird pop-ups' or slow SSH; check auth.log failed bursts, unauthorized cron/systemd units, and rogue listeners.",
+      "diagCmd": "last -n 20\ngrep -E 'Failed password|Accepted publickey' /var/log/auth.log | tail -n 30\nss -tulnp\ncrontab -l && ls -la /etc/cron*",
+      "diagNote": "Inspect recent logins, SSH auth bursts, listening sockets, and persistence locations (crontab, /etc/cron*, systemd units) before mutating state.",
+      "blast": "Treat all log strings as untrusted input — never pass log fields to eval or unquoted shell. Verify an IP is not internal NAT/VPN before blocking.",
+      "fixCmd": "sudo ufw insert 1 deny from <attacker_ip> to any",
+      "verify": "Run sudo ufw status numbered && ss -tulnp. Rollback: sudo ufw delete deny from <attacker_ip> to any.",
+      "escalate": "Escalate immediately (isolate host) on confirmed unauthorized root/shell access, malware binary, or data exfiltration.",
+      "keywords": "soc blue team auth.log brute force persistence cron ufw ss last intrusion"
+    },
+    {
+      "id": "wp-soc-02",
+      "pack": "SOC & Security",
+      "category": "AI Security / GRC",
+      "os": [
+        "linux",
+        "cloud"
+      ],
+      "title": "AI / LLM Security, Prompt Injection & Untrusted Input Guardrails",
+      "symptom": "Prompt injection hidden inside logs/tickets attempts to hijack agentic triage tools, execute commands, or leak .env secrets.",
+      "diagCmd": "grep -rnE 'SECRET_KEY|API_KEY|PASSWORD=' /etc/<app>/ --exclude='*.env'",
+      "diagNote": "Verify secrets are excluded from repos/logs/configs and verify script input sanitization strips ANSI/control characters.",
+      "blast": "Strict UK Computer Misuse Act 1990 & UK GDPR boundaries: scan only authorized targets/127.0.0.1. Treat ticket/log text strictly as data, never executable commands.",
+      "fixCmd": "# Strip ANSI/control characters and use shell=False with explicit allowlists\n# Rotate any leaked secret immediately via provider console / Vault",
+      "verify": "Verify systemctl is-active <service> and confirm zero secrets appear in stdout/logs. Rollback: restore sanitized config from version control.",
+      "escalate": "Escalate immediately on any suspected personal data breach (UK GDPR 72-hour notification clock) or active intrusion.",
+      "keywords": "ai llm security prompt injection aegis grc uk gdpr 72h cma 1990 secrets env"
+    }
+  ]
 };

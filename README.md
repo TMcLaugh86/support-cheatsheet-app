@@ -1,29 +1,14 @@
-# Support Cheatsheet — Offline Android App (Zero Cost)
+# Support Cheatsheet v1.1.0 — Offline Android App & PWA (Zero Cost)
 
-Built from all 5 documents in your Google Drive **Support cheatsheet** folder:
-1. Software & Systems Support Troubleshooting Cheat Sheet (27 full Linux & Windows playbooks)
-2. Software Support & Incident Triage Cheat Sheet + Appendix A Stack Runbooks (50 IF-decision trees covering FastAPI, SQLite WAL, PostgreSQL RLS, Cloudflare/Nginx, systemd & Ollama)
-3. 2nd-Line Linux, Bash, Networking & Cloud Troubleshooting + Top 5 Masquerade Traps
-4. 1st-to-2nd Line Troubleshooting Checklist (6 domains: IAM/Entra, Network/DNS, Endpoints, Apps/SaaS, Cloud/Email, Security)
-5. 1st-to-2nd Line Ticket Escalation Template, 60-Second Fast-Track Bypass & Anti-Ping-Pong Rulebook
-
-## Zero-Cost Paths to Install on Your Pixel 6 Pro
-
-### Path A — Real Signed Android APK via Free GitHub Actions (Recommended, Zero Android Studio)
-1. Create a new GitHub repo (e.g., `support-cheatsheet-app`) and push the extracted contents of this folder to `main`.
-2. *(Optional for seamless future updates)* Run `./scripts/generate_keystore.sh` on your Ubuntu mini PC and add the 4 secrets (`SIGNING_KEYSTORE_B64`, `SIGNING_KEYSTORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`) under **Repo Settings -> Secrets and variables -> Actions**. If you skip this step, GitHub Actions still builds and signs a working APK automatically with a one-time key!
-3. Open the **Actions** tab on GitHub -> click **Build Signed Android APK (Zero Cost)** -> download the `support-cheatsheet-apk` artifact (`support-cheatsheet-v1.0.0.apk`).
-4. Transfer to your Pixel 6 Pro (or download directly in Chrome on the phone), tap the APK, allow *Install unknown apps* once, and install.
-   - Or sideload over USB/ADB from Ubuntu/Termux:
-     ```bash
-     adb install -r support-cheatsheet-v1.0.0.apk
-     ```
-
-### Path B — 2-Minute Instant Offline App (Free GitHub Pages PWA)
-1. Enable **GitHub Pages** on your repo pointing at `app/src/main/assets/www/` (or drop that folder into Cloudflare Pages / Netlify free tier).
-2. Open the HTTPS URL in Chrome on your Pixel 6 Pro -> tap **Menu (⋮) -> Add to Home screen -> Install app**.
-3. The Service Worker (`sw.js`) caches every file locally for 100% offline use with a native home-screen icon.
-
-## Verification & Rollback
-- **Verify APK signature:** `apksigner verify --print-certs support-cheatsheet-v1.0.0.apk`
-- **Rollback / Uninstall from Pixel 6 Pro:** `adb uninstall com.tmcl.supportcheatsheet` (or long-press app icon -> Uninstall).
+Combines **all 5 Google Docs** from `Support cheatsheet` **plus** your **`work_support` suite (Sheets 01–09)**:
+- **Triage Tab:** 5-Minute Golden Rule Loop (Linux & Windows), Top 5 Masquerade Traps, Section 0 Read-Only Snapshot, P1–P4 Severity Matrix.
+- **Cloud/Win Tab (37 New Runbooks from `work_support` 01–09):**
+  - **Windows & M365 (12):** Entra ID/PRT (`dsregcmd`), Kerberos/GPO (`klist`/`gpupdate`), Credential Manager Lockouts, Outlook 50 GB OST, OneDrive Reset, New Teams MSIX Cache, Fast Startup Hiberboot, PnPUtil Drivers/Docks, DISM/SFC, C: Drive Cleanup, Split-Tunnel VPN/NRPT, Print Spooler.
+  - **GCP & GCS (8):** GCS 403/Uniform Access, Signed URL/CORS, Versioning/Egress Bloat, IAM Troubleshooter/Org Policies, IAP SSH (`35.235.240.0/20`), LB 502 Health Probes, Cloud Run Port 8080/Traffic Rollback, GKE/Compute Serial Console & Disk Resize.
+  - **AWS (8):** IAM `simulate-principal-policy`/SCP/STS Decode, VPC Reachability Analyzer & Stateless NACLs, ALB/NLB 502/504, S3 SSE-KMS 403, EBS `gp2`->`gp3` & EFS Credits, EC2 1/2 Status Check & SSM, ECS/Fargate Exit 137 OOM, Lambda 429/VPC ENI.
+  - **Azure (7):** RBAC `AuthorizationFailed`/Data Plane vs Management Plane, Network Watcher `test-ip-flow`/Next-Hop, App Gateway 502 (`GatewayManager` 65200-65535), Storage Private Endpoint Split-Horizon DNS, VM `run-command`/Boot Diagnostics, App Service SNAT Exhaustion, AKS CNI IP Exhaustion.
+  - **SOC & Security (2):** Blue-Team Log Triage/Persistence Hunt & AI/LLM Security (UK CMA 1990 / UK GDPR 72h Guardrails).
+- **Core Tab (27 Playbooks):** Full Linux & Windows step-by-step troubleshooting playbooks.
+- **IF-Trees Tab (50 Decision Cards):** Rapid read-only -> fix -> verify -> rollback cards including FastAPI, SQLite WAL, PostgreSQL RLS, Cloudflare/Nginx, systemd, and Ollama.
+- **Decoder Tab (10 Domains):** Reverse Symptom -> Root Cause -> Masquerade Tell tables + Questions to Ask.
+- **Escalate Tab:** Offline auto-saving ticket builder (1st->2nd Line, Tier 3, 6-Point Bundle), 60-Second Fast-Track Bypass, and Anti-Ping-Pong Rulebook.

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0f172a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
-  <title>Support Cheatsheet — Offline Triage App</title>
+  <title>Support Cheatsheet v1.1 — Offline Triage App</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
@@ -19,7 +19,7 @@
         <div class="brand-mark" aria-hidden="true">&gt;_</div>
         <div>
           <h1 class="app-title">Support Cheatsheet</h1>
-          <p class="app-subtitle">1st/2nd Line Triage &bull; 100% Offline</p>
+          <p class="app-subtitle">v1.1.0 &bull; Linux &middot; Win/M365 &middot; Cloud &bull; Offline</p>
         </div>
       </div>
       <div class="header-actions">
@@ -34,14 +34,15 @@
 
     <div class="search-row">
       <label for="search-input" class="sr-only">Search symptoms, error codes, or commands</label>
-      <input id="search-input" type="search" class="search-input" placeholder="Search 502, EADDRINUSE, inode, MTU, 137, RLS, CRLF..." autocomplete="off" spellcheck="false">
+      <input id="search-input" type="search" class="search-input" placeholder="Search 502, dsregcmd, GCS, SCP, SNAT, OST, inode, 137..." autocomplete="off" spellcheck="false">
       <button id="btn-clear-search" class="clear-btn hidden" type="button" aria-label="Clear search">&times;</button>
     </div>
 
-    <div class="filter-row" role="group" aria-label="Operating system filter">
-      <button class="chip active" type="button" data-os="all" aria-pressed="true">All OS</button>
+    <div class="filter-row" role="group" aria-label="Platform filter">
+      <button class="chip active" type="button" data-os="all" aria-pressed="true">All</button>
       <button class="chip" type="button" data-os="linux" aria-pressed="false">Linux</button>
       <button class="chip" type="button" data-os="windows" aria-pressed="false">Windows</button>
+      <button class="chip" type="button" data-os="cloud" aria-pressed="false">Cloud</button>
       <span id="storage-badge" class="status-pill hidden" role="status"></span>
     </div>
   </header>
@@ -66,6 +67,7 @@
 
   <main id="main-content" class="app-main" tabindex="-1">
     <div id="result-meta" class="result-meta" aria-live="polite"></div>
+    <div id="cross-tab-bar" class="cross-tab-bar hidden" aria-live="polite"></div>
     <div id="view-container"></div>
   </main>
 
@@ -76,9 +78,13 @@
       <span class="nav-icon" aria-hidden="true">&#9889;</span>
       <span class="nav-label">Triage</span>
     </button>
+    <button class="nav-btn" type="button" data-tab="workpacks">
+      <span class="nav-icon" aria-hidden="true">&#9729;</span>
+      <span class="nav-label">Cloud/Win</span>
+    </button>
     <button class="nav-btn" type="button" data-tab="playbooks">
       <span class="nav-icon" aria-hidden="true">&#128295;</span>
-      <span class="nav-label">Playbooks</span>
+      <span class="nav-label">Core</span>
     </button>
     <button class="nav-btn" type="button" data-tab="decisions">
       <span class="nav-icon" aria-hidden="true">&#9776;</span>

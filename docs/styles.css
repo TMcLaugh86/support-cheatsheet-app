@@ -595,7 +595,7 @@ select:focus-visible {
   right: 0;
   z-index: 70;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   background: rgba(15, 23, 42, 0.98);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-subtle);
@@ -648,4 +648,52 @@ select:focus-visible {
   background: var(--bg-card);
   border: 1px dashed var(--border-subtle);
   border-radius: var(--radius-lg);
+}
+
+/* v1.1.0 Work Packs & Cross-Tab Search Jump Bar */
+.nav-btn { font-size: 0.68rem; padding: 2px; }
+
+.cross-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+}
+
+.jump-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-sky);
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.verify-box {
+  background: rgba(56, 189, 248, 0.09);
+  border-left: 4px solid var(--accent-sky);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  margin: 6px 0 10px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.escalate-box {
+  background: rgba(248, 113, 113, 0.10);
+  border-left: 4px solid var(--accent-danger);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  color: #fecaca;
 }

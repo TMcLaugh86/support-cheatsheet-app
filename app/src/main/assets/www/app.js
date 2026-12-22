@@ -1,4 +1,4 @@
-/* Support Cheatsheet — Offline-First Accessible UI Logic (Zero innerHTML, Strict CSP) */
+/* Support Cheatsheet v1.1.0 — Offline-First Accessible UI Logic (DOM-only, Strict CSP) */
 (function () {
   'use strict';
 
@@ -797,6 +797,123 @@
     return 3;
   }
 
+
+  function countMatchesInPack(item) {
+    if (!matchesOS(item.os)) return false;
+    if (state.bookmarksOnly && state.bookmarks.indexOf(item.id) < 0) return false;
+    const hay = [
+      item.pack, item.category, item.title, item.symptom,
+      item.diagCmd, item.diagNote, item.blast, item.fixCmd,
+      item.verify, item.escalate, item.keywords || ''
+    ].join(' ');
+    return matchesQuery(hay);
+  }
+
+  function renderWorkPacks(container) {
+    const list = Array.isArray(DATA.workPacks) ? DATA.workPacks : [];
+    const packs = Array.from(new Set(list.map(function (w) { return w.pack; })));
+    renderSubTabs(container, packs);
+
+    const stack = el('div', 'card-stack');
+    let shown = 0;
+
+    list.forEach(function (wp) {
+      if (state.subFilter !== 'all' && wp.pack !== state.subFilter) return;
+      if (!countMatchesInPack(wp)) return;
+
+      shown++;
+      const card = el('article', 'card');
+      const head = el('div', 'card-head');
+      const left = el('div');
+      left.appendChild(el('h2', 'card-title', wp.title));
+      const tags = el('div', 'tag-row');
+
+      const packClass = wp.pack === 'Windows & M365' ? 'pill-sky'
+        : (wp.pack === 'GCP & GCS' ? 'pill-green'
+        : (wp.pack === 'AWS' ? 'pill-amber'
+        : (wp.pack === 'Azure' ? 'pill-purple' : 'pill-pink')));
+      tags.appendChild(el('span', 'pill ' + packClass, wp.pack));
+      tags.appendChild(el('span', 'pill pill-purple', wp.category));
+      left.appendChild(tags);
+      head.appendChild(left);
+      head.appendChild(makeCardActions(wp.id, wp.title + '. Symptom: ' + wp.symptom));
+      card.appendChild(head);
+
+      card.appendChild(el('p', 'symptom-text', 'Symptom: ' + wp.symptom));
+
+      card.appendChild(el('h3', 'step-heading', '1. Read-Only Diagnostics'));
+      card.appendChild(makeCommandBlock('Diagnostics (' + wp.pack + ')', wp.diagCmd, wp.diagNote));
+
+      card.appendChild(el('div', 'blast-banner', 'Blast Radius: ' + wp.blast));
+
+      card.appendChild(el('h3', 'step-heading warn', '2. Targeted Fix'));
+      card.appendChild(makeCommandBlock('Resolution', wp.fixCmd));
+
+      card.appendChild(el('h3', 'step-heading verify', '3. Verify & Rollback'));
+      card.appendChild(el('div', 'verify-box', wp.verify));
+
+      card.appendChild(el('div', 'escalate-box', 'Escalate When: ' + wp.escalate));
+
+      stack.appendChild(card);
+    });
+
+    container.appendChild(stack);
+    return shown;
+  }
+
+  function computeCrossTabCounts() {
+    if (!state.query) return [];
+    const tabs = [
+      { id: 'workpacks', label: 'Cloud/Win', count: 0 },
+      { id: 'playbooks', label: 'Core', count: 0 },
+      { id: 'decisions', label: 'IF-Trees', count: 0 },
+      { id: 'decoder', label: 'Decoder', count: 0 }
+    ];
+    (DATA.workPacks || []).forEach(function (w) {
+      if (countMatchesInPack(w)) tabs[0].count++;
+    });
+    (DATA.playbooks || []).forEach(function (pb) {
+      if (!matchesOS(pb.os)) return;
+      if (state.bookmarksOnly && state.bookmarks.indexOf(pb.id) < 0) return;
+      const hay = [pb.code, pb.category, pb.title, pb.symptom]
+        .concat(pb.triage.map(function (c) { return c.label + ' ' + c.cmd + ' ' + (c.note || ''); }))
+        .concat(pb.fix.map(function (c) { return c.label + ' ' + c.cmd + ' ' + (c.note || ''); }))
+        .concat(pb.verify.map(function (c) { return c.label + ' ' + c.cmd + ' ' + (c.note || ''); }))
+        .join(' ');
+      if (matchesQuery(hay)) tabs[1].count++;
+    });
+    (DATA.decisionTrees || []).forEach(function (dt) {
+      if (!matchesOS(dt.os)) return;
+      if (state.bookmarksOnly && state.bookmarks.indexOf(dt.id) < 0) return;
+      const hay = [dt.section, dt.ifTitle, dt.triage, dt.blast, dt.fix, dt.verify, dt.rollback].join(' ');
+      if (matchesQuery(hay)) tabs[2].count++;
+    });
+    (DATA.symptomDecoders || []).forEach(function (sd) {
+      if (state.bookmarksOnly && state.bookmarks.indexOf(sd.id) < 0) return;
+      const hay = [sd.tier, sd.domain]
+        .concat(sd.rows.map(function (r) { return r.cause + ' ' + r.ticket + ' ' + r.tell; }))
+        .concat(sd.questions)
+        .concat(sd.cli.map(function (c) { return c.os + ' ' + c.cmd + ' ' + c.desc; }))
+        .concat(sd.escalate)
+        .join(' ');
+      if (matchesQuery(hay)) tabs[3].count++;
+    });
+    return tabs.filter(function (t) { return t.id !== state.tab && t.count > 0; });
+  }
+
+  function switchTab(nextTab) {
+    state.tab = nextTab;
+    state.subFilter = 'all';
+    document.querySelectorAll('.nav-btn[data-tab]').forEach(function (b) {
+      const active = b.getAttribute('data-tab') === nextTab;
+      b.classList.toggle('active', active);
+      if (active) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    render();
+  }
+
   // ---------- Main Render ----------
   function render() {
     const container = document.getElementById('view-container');
@@ -806,6 +923,8 @@
     let count = 0;
     if (state.tab === 'triage') {
       count = renderTriage(container);
+    } else if (state.tab === 'workpacks') {
+      count = renderWorkPacks(container);
     } else if (state.tab === 'playbooks') {
       count = renderPlaybooks(container);
     } else if (state.tab === 'decisions') {
@@ -816,9 +935,25 @@
       count = renderEscalate(container);
     }
 
+    const crossBar = document.getElementById('cross-tab-bar');
+    clearNode(crossBar);
+    const otherHits = computeCrossTabCounts();
+    if (otherHits.length > 0) {
+      crossBar.appendChild(el('span', '', 'Also matched in:'));
+      otherHits.forEach(function (hit) {
+        const jb = el('button', 'jump-btn', hit.label + ' (' + hit.count + ')');
+        jb.type = 'button';
+        jb.addEventListener('click', function () { switchTab(hit.id); });
+        crossBar.appendChild(jb);
+      });
+      crossBar.classList.remove('hidden');
+    } else {
+      crossBar.classList.add('hidden');
+    }
+
     if (count === 0) {
       const empty = el('div', 'empty-state');
-      empty.appendChild(el('p', '', 'No matching entries in this tab. Try clearing your filter, switching tabs, or searching another term.'));
+      empty.appendChild(el('p', '', 'No matching entries in this tab. Use the jump pills above or clear your filter.'));
       container.appendChild(empty);
     }
 
@@ -1034,7 +1169,16 @@
 
     // Register Service Worker when hosted as HTTPS PWA (skipped gracefully inside WebViewAssetLoader)
     if ('serviceWorker' in navigator && window.location.protocol === 'https:' && window.location.hostname !== 'appassets.androidplatform.net') {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      let swReloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!swReloaded) {
+          swReloaded = true;
+          window.location.reload();
+        }
+      });
+      navigator.serviceWorker.register('./sw.js').then(function (reg) {
+        reg.update().catch(function () {});
+      }).catch(function () {});
     }
 
     render();

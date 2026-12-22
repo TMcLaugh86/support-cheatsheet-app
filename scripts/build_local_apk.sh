@@ -46,7 +46,7 @@ if [ ! -f "$APK_SRC" ]; then
 fi
 
 TMP_OUT="${OUT_DIR}/.tmp.support-cheatsheet.apk.$$"
-FINAL_OUT="${OUT_DIR}/support-cheatsheet-v1.0.0.apk"
+FINAL_OUT="${OUT_DIR}/support-cheatsheet-v1.1.0.apk"
 cp "$APK_SRC" "$TMP_OUT"
 sync "$TMP_OUT" 2>/dev/null || true
 mv -f "$TMP_OUT" "$FINAL_OUT"
